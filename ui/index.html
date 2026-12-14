@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>猫猫接力 · Cat Relay</title>
+    <link rel="icon" href="cat.ico" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand"><span class="paw" aria-hidden="true">🐾</span><b data-t="brand"></b></div>
+        <div class="tools">
+          <button id="privacy" aria-pressed="false"></button>
+          <button id="options" data-t="options"></button><button id="refresh" data-t="refresh"></button
+          ><button id="lang">EN</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside id="welcome" class="guide" hidden>
+        <strong data-t="welcome"></strong>
+        <p data-t="firstSteps"></p>
+        <button id="tour" data-t="inspect"></button> <button id="dismiss" data-t="dismiss"></button>
+      </aside>
+      <div class="heading">
+        <h1 data-t="workbench"></h1>
+        <select id="desk" aria-label="Project"></select
+        ><span id="phase"></span><span class="grow"></span><span id="round"></span>
+      </div>
+      <div class="pair">
+        <section id="A" class="character">
+          <div class="scene">
+            <canvas width="182" height="74"></canvas>
+            <div class="name"><strong data-t="orange"></strong><em data-t="mentorA"></em></div>
+          </div>
+          <div class="session"></div>
+        </section>
+        <span class="mail" id="mail">✉</span>
+        <section id="B" class="character">
+          <div class="scene">
+            <canvas width="182" height="74"></canvas>
+            <div class="name"><strong data-t="milk"></strong><em data-t="workerB"></em></div>
+          </div>
+          <div class="session"></div>
+        </section>
+      </div>
+      <p class="guide" id="privacyNotice" data-t="privacyNotice"></p>
+      <aside id="recovery" class="alert" hidden>
+        <strong data-t="interrupted"></strong>
+        <p id="resumeReason" role="status"></p>
+        <p data-t="resumeInfo"></p>
+        <button id="recover" data-t="recover"></button>
+        <button id="acknowledge" data-t="acknowledge"></button>
+      </aside>
+      <div class="lower">
+        <section class="config">
+          <h2 data-t="settings"></h2>
+          <button id="repair" hidden></button>
+          <fieldset id="fields">
+            <div id="suggestion" hidden>
+              <div aria-live="polite"><strong id="suggestTitle"></strong><div id="suggestWhy"></div></div>
+              <button type="button" class="mini" id="adoptSuggestion" data-t="adoptSuggestion"></button>
+            </div>
+            <div class="row">
+              <label
+                ><span data-t="mode"></span
+                ><select id="mode"></select></label
+              ><label
+                ><span data-t="limitInput"></span
+                ><input id="limit" type="number" min="1" max="50" value="1"
+              /></label>
+            </div>
+            <div class="modeLine">
+              <button type="button" id="modeHelp" aria-expanded="false" aria-controls="modeInfo" data-t="modeHelp"></button>
+              <span id="modeTip"></span>
+            </div>
+            <div id="modeInfo" class="guide" hidden></div>
+            <label
+              ><span data-t="from"></span
+              ><select id="start"></select
+            ></label>
+            <label
+              ><span data-t="goal"></span
+              ><textarea id="goal" rows="2" maxlength="1000" aria-describedby="goalHint"></textarea>
+            </label>
+            <button type="button" class="mini" id="useB" data-t="useB"></button>
+            <div id="goalHint" class="alert" hidden role="status">
+              <p data-t="needGoal"></p>
+              <button type="button" id="tryDiscussion" data-t="tryDiscussion"></button>
+            </div>
+            <p id="assist" hidden class="alert" data-t="assist"></p>
+            <button id="login" type="button" hidden data-t="login"></button>
+            <details id="budgetPanel">
+              <summary data-t="limits"></summary>
+              <div class="row">
+                <label
+                  ><span data-t="minutes"></span
+                  ><input id="minutes" type="number" min="0" max="10080" value="0"
+                /></label>
+                <label
+                  ><span data-t="stall"></span
+                  ><input id="stall" type="number" min="1" max="10" value="3"
+                /></label>
+              </div>
+              <p class="guide" data-t="budgetNote"></p>
+            </details>
+            <div id="templates" hidden>
+              <textarea id="customA"></textarea
+              ><textarea id="customB"></textarea>
+            </div>
+            <details>
+              <summary data-t="more"></summary>
+              <div class="row">
+                <label
+                  ><span data-t="communication"></span
+                  ><select id="communication"></select></label
+                ><label
+                  ><span data-t="documents"></span
+                  ><select id="documents"></select
+                ></label>
+              </div>
+              <label
+                ><span data-t="notes"></span><textarea id="notes" maxlength="2000"></textarea>
+              </label>
+            </details>
+            <label class="check" id="netOption" hidden
+              ><input type="checkbox" id="proxy" /><span data-t="proxy"></span
+            ></label>
+            <label class="check" id="consent" hidden
+              ><input type="checkbox" id="confirm" /><span data-t="confirm"></span
+            ></label>
+          </fieldset>
+          <div class="row" id="handoff">
+            <button id="preview" data-t="preview"></button>
+            <button id="go" class="primary" data-t="go"></button>
+          </div>
+          <div class="row" id="actions" hidden>
+            <button id="pause"></button><button id="stop" data-t="stop"></button>
+          </div>
+        </section>
+        <section class="activity">
+          <nav>
+            <button id="events" class="sel" data-t="events"></button><button id="plan">PLAN.md</button
+            ><button id="progress">PROGRESS.md</button>
+            <button id="history" data-t="history"></button>
+          </nav>
+          <div id="feed"></div>
+        </section>
+      </div>
+      <footer><span id="stats"></span><span data-t="footer"></span></footer>
+    </main>
+    <dialog id="netDialog">
+      <div class="heading">
+        <h2 data-t="netTitle"></h2>
+        <button id="netClose">×</button>
+      </div>
+      <label>SSH<select id="netHost"></select></label>
+      <p data-t="netHelp"></p>
+      <div id="netFound"></div>
+      <button data-t="detect" id="netDetect"></button>
+      <hr />
+      <label
+        ><span data-t="netMode"></span
+        ><select id="netMode">
+          <option value="inherit" data-t="inheritMode"></option>
+          <option value="direct" data-t="directMode"></option>
+          <option value="remote" data-t="remoteMode"></option>
+          <option value="tunnel" data-t="tunnelMode"></option></select
+      ></label>
+      <label id="netLocalRow"
+        ><span data-t="localPort"></span><input id="netLocal" type="number" min="1024" max="65535"
+      /></label>
+      <label id="netRemoteRow"
+        ><span data-t="remotePort"></span><input id="netRemote" type="number" min="1024" max="65535"
+      /></label>
+      <p id="netTip"></p>
+      <p id="netResult" role="status"></p>
+      <div class="row">
+        <button data-t="netTest" id="netTest"></button
+        ><button id="netSave" class="primary" data-t="netSave"></button>
+      </div>
+      <button id="netExport" data-t="netExport"></button>
+    </dialog>
+    <dialog id="loginDialog">
+      <h2 data-t="login"></h2>
+      <p id="loginStatus"></p>
+      <a id="authorize" target="_blank" rel="noopener noreferrer" hidden data-t="authorize"></a>
+      <label id="pasteUrl" hidden
+        ><span data-t="loginReturn"></span
+        ><input id="callback" type="password" autocomplete="off" spellcheck="false"
+      /></label>
+      <button id="cancelLogin" data-t="back"></button>
+      <button id="finishLogin" class="primary" data-t="finishLogin" hidden></button>
+    </dialog>
+    <dialog id="records">
+      <div class="heading">
+        <h2 data-t="history"></h2>
+        <button id="closeRecords">×</button>
+      </div>
+      <div class="row">
+        <button id="runs" data-t="runs"></button><button id="backups" data-t="backups"></button>
+      </div>
+      <div id="entries"></div>
+    </dialog>
+    <dialog id="preferences">
+      <div class="heading">
+        <h2 data-t="options"></h2>
+        <button id="done">×</button>
+      </div>
+      <div class="row">
+        <label
+          ><span data-t="orange"></span
+          ><select id="coatA"></select
+        ></label>
+        <label
+          ><span data-t="milk"></span
+          ><select id="coatB"></select
+        ></label>
+      </div>
+      <h2 data-t="diagnosis"></h2>
+      <button id="netSettings" data-t="netTitle"></button>
+      <p data-t="firstSteps"></p>
+      <pre id="health"></pre>
+      <p data-t="explain"></p>
+      <details>
+        <summary data-t="updates"></summary>
+        <label
+          ><span data-t="repo"></span><input id="repo" placeholder="owner/repository" autocomplete="off"
+        /></label>
+        <label class="check"
+          ><input id="autoUpdate" type="checkbox" /><span data-t="autoCheck"></span
+        ></label>
+        <button id="checkUpdate" data-t="checkUpdate"></button>
+        <p id="releaseInfo"></p>
+      </details>
+    </dialog>
+    <dialog id="picker">
+      <div class="heading">
+        <h2 id="pickTitle"></h2>
+        <button id="close">×</button>
+      </div>
+      <div class="row">
+        <select id="host"></select
+        ><button id="scan" data-t="scan"></button>
+      </div>
+      <select id="folder"></select
+      ><input id="search" type="search" autocomplete="off" />
+      <button id="netPicker" data-t="netTitle" hidden></button>
+      <div id="availability"></div>
+      <div id="list"></div>
+      <details>
+        <summary data-t="manual"></summary>
+        <select id="source"></select
+        ><input id="uuid" placeholder="Antigravity · Conversation UUID" /><input
+          id="cwd"
+          placeholder="/path/to/workspace"
+        /><button id="bind" data-t="bind"></button>
+      </details>
+    </dialog>
+    <dialog id="models">
+      <h2 id="modelTitle"></h2>
+      <p id="modelNote" role="status"></p>
+      <label><span data-t="model"></span><select id="modelList"></select></label>
+      <label id="manualRow" hidden><span data-t="modelId"></span><input id="modelId" maxlength="120" /></label>
+      <div class="row">
+        <button id="refreshModels" data-t="reloadModels"></button>
+        <button id="cancelModel" data-t="back"></button>
+        <button id="saveModel" data-t="applyModel"></button>
+      </div>
+    </dialog>
+    <dialog id="review">
+      <h2 data-t="previewTitle"></h2>
+      <div id="route"></div>
+      <pre id="summary"></pre>
+      <p data-t="explain"></p>
+      <div class="row">
+        <button id="back" data-t="back"></button>
+      </div>
+    </dialog>
+    <div id="toast" hidden></div>
+    <script src="cats.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>
