@@ -14,11 +14,11 @@ Use only fake sessions and disposable workspaces for examples. Never commit .env
 
 Run node recovery-test.js, node stress.js, node test.js and python -B -m unittest test_bridge. Tests use synthetic sessions and temporary files. Windows PowerShell .\release.ps1 additionally builds the launcher, checks its startup and creates source, Windows portable, Unix and Windows update archives with SHA-256 digests. The Windows CI workflow runs these checks without model access. Run the commands from the repository root. See [Release checklist](docs/RELEASING.md) for the installer and publishing steps.
 
-For optional UI checks, make playwright-core resolvable by Node and set RELAY_BROWSER to an installed Chromium executable. Run node visual-test.js to render the demo screenshot and check language switching, one-click dispatch, manual SSH selection and a narrow viewport. Only use synthetic data in preview.png.
+For optional UI checks, make playwright-core resolvable by Node and set RELAY_BROWSER to an installed Chromium executable. Run node visual-test.js to check language switching, one-click dispatch, manual SSH selection and a narrow viewport. Only use synthetic data in preview.png.
 
 The optional node check-live.js lab-example connects to the supplied SSH alias and reads live metadata. Use a private test host with both providers and existing sessions. Do not run this command in public CI.
 
-For the animated demo, install gifenc 1.0.3 alongside playwright-core, set RELAY_DEMO=1 and run node visual-test.js. It renders only mocked chats. Unset the variable for the full UI suite. The draft workflow must be started manually and never publishes the release.
+To regenerate both English and Chinese GIFs and screenshots, install gifenc 1.0.3 alongside playwright-core, set RELAY_DEMO=1 and run node visual-test.js. It renders only mocked chats. Unset the variable for the full UI suite. The draft workflow must be started manually and never publishes the release.
 
 ## Pull requests
 

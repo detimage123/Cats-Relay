@@ -6,9 +6,9 @@
 
 Keep the context you already built in both chats. Pick a planner and a worker, preview the handoff, and set a round limit. Cat Relay sends the first message and routes replies until the task finishes, needs your input, or reaches the limit.
 
-![Cat Relay showing two fictional sessions, the handoff preview and a completed review](demo.gif)
+![Cat Relay showing two fictional sessions, the handoff preview and a completed review](demo-en.gif)
 
-[Full workbench screenshot](preview.png) · Windows x64 beta · English and 简体中文 · [MIT](LICENSE)
+[Full-size demo](demo-en.gif) · [Workbench screenshot](preview-en.png) · [中文演示](demo.gif) · Windows x64 beta · English and 简体中文 · [MIT](LICENSE)
 
 ## Try one round
 

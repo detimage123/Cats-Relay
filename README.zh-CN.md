@@ -6,7 +6,7 @@
 
 ![用虚构会话演示预览、接管和验收](demo.gif)
 
-[查看工作台大图](preview.png) · Windows x64 测试版 · 中英文界面 · [MIT 许可证](LICENSE)
+[高清动图](demo.gif) · [工作台大图](preview.png) · [English demo](demo-en.gif) · Windows x64 测试版 · 中英文界面 · [MIT 许可证](LICENSE)
 
 ## 先试一轮
 

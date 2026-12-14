@@ -41,7 +41,7 @@ function Write-RelayArchive([string]$name,[string[]]$paths) {
     $hash=(Get-FileHash -LiteralPath $file).Hash.ToLowerInvariant()
     "$hash  $([IO.Path]::GetFileName($file))"
 }
-$common=@('demo.gif','journal.js','login.js','updates.js','README.md','README.en.md','README.zh-CN.md','docs/guide.md','docs/guide.zh-CN.md','preview.png','LICENSE','SECURITY.md','CHANGELOG.md','CONTRIBUTING.md','docs/RELEASING.md','engine.js','server.js','bridge.py','ui/cat.ico','ui/cats.js','ui/index.html','ui/style.css','ui/ui.js')
+$common=@('demo.gif','demo-en.gif','preview-en.png','journal.js','login.js','updates.js','README.md','README.en.md','README.zh-CN.md','docs/guide.md','docs/guide.zh-CN.md','preview.png','LICENSE','SECURITY.md','CHANGELOG.md','CONTRIBUTING.md','docs/RELEASING.md','engine.js','server.js','bridge.py','ui/cat.ico','ui/cats.js','ui/index.html','ui/style.css','ui/ui.js')
 $source=@('.github/ISSUE_TEMPLATE/bug_report.md','.github/ISSUE_TEMPLATE/feature_request.md','.github/PULL_REQUEST_TEMPLATE.md','Updater.cs','demo.js','recovery-test.js','.github/workflows/draft.yml','start.command','Setup.cs','bundle.ps1','stress.js','Launcher.cs','test.js','test_bridge.py','visual-test.js','check-live.js','build.ps1','release.ps1','.github/workflows/check.yml','.gitignore')
 $checksums=@(
     Write-RelayArchive 'source' ($common+$source)
